@@ -1,5 +1,5 @@
 ---
-import { experience, profile, projects } from '../content/portfolio';
+import { experience, profile, projects, skills } from '../content/portfolio';
 import '../styles/global.css';
 
 const title = `${profile.name} · ${profile.role}`;
@@ -62,6 +62,13 @@ const description = `${profile.name} is a software engineer working across full-
             </article>
           ))}
         </div>
+      </section>
+
+      <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <ul class="tech-list" aria-labelledby="skills-title">
+          {skills.map((skill) => <li>{skill}</li>)}
+        </ul>
       </section>
 
       <section class="section experience-section" id="experience" aria-labelledby="experience-title">

@@ -38,13 +38,9 @@ export const projects = [
     description: 'A genealogy web app for the Patidar community to explore family trees and preserve family history.',
     technologies: ['Next.js', 'TypeScript', 'Supabase'],
   },
-  {
-    name: 'Saath',
-    context: 'Team project',
-    description: 'A dating app built with a team to give South Asians a more intentional matchmaking experience.',
-    technologies: ['React Native', 'Expo', 'TypeScript'],
-  },
 ] satisfies readonly Project[];
+
+export const skills = ['React Native', 'Expo', 'TypeScript'] as const;
 
 export const experience = [
   {
