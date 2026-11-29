@@ -1,6 +1,5 @@
 interface Project {
   name: string;
-  context: string;
   description: string;
   technologies: readonly string[];
 }
@@ -28,8 +27,7 @@ export const profile = {
 export const projects = [
   {
     name: 'Actonyx AI',
-    context: 'L3Harris',
-    description: 'Helped build the platform’s responsive interface and retrieval-augmented AI assistant, and worked on cloud infrastructure for machine learning workloads.',
+    description: 'At L3Harris, I helped build the platform’s responsive interface and retrieval-augmented AI assistant, and worked on cloud infrastructure for machine learning workloads.',
     technologies: ['React', 'Flask', 'AWS', 'Kubernetes'],
   },
 ] satisfies readonly Project[];

@@ -37,8 +37,8 @@ const description = `${profile.name} is a software engineer working across full-
 
     <main class="shell" id="main" tabindex="-1">
       <section class="hero" aria-labelledby="home-title">
-        <p class="eyebrow hero-role">{profile.role}</p>
         <h1 id="home-title">{profile.name}</h1>
+        <p class="hero-role">{profile.role}</p>
         <p class="hero-intro">{profile.introduction}</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">View selected work</a>
@@ -55,7 +55,6 @@ const description = `${profile.name} is a software engineer working across full-
           {projects.map((project, index) => (
             <article class:list={['project-card', { 'project-featured': index === 0 }]}>
               <div class="project-copy">
-                <p class="eyebrow">{project.context}</p>
                 <h3>{project.name}</h3>
                 <p class="project-description">{project.description}</p>
                 <ul class="tech-list" aria-label="Technologies">

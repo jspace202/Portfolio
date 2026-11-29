@@ -101,26 +101,11 @@ nav a {
   border-bottom: 1px solid var(--line);
 }
 
-.eyebrow {
-  color: var(--accent);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
-}
-
 .hero-role {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 1rem;
-}
-
-.hero-role::before {
-  content: '';
-  width: 1.5rem;
-  height: 1px;
-  background: currentColor;
+  margin-top: 0.75rem;
+  color: var(--accent);
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  font-weight: 650;
 }
 
 h1, h2, h3 {
@@ -136,7 +121,7 @@ h1 {
 
 .hero-intro {
   max-width: 34ch;
-  margin-top: 1.35rem;
+  margin-top: 0.65rem;
   color: var(--muted);
   font-size: clamp(1.125rem, 2.35vw, 1.45rem);
   line-height: 1.55;
@@ -207,11 +192,10 @@ h2 {
   display: grid;
   justify-items: start;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto 1fr auto;
 }
 
 .project-card h3 {
-  margin-top: 0.55rem;
   font-size: clamp(1.9rem, 4vw, 2.6rem);
 }
 
@@ -239,7 +223,6 @@ h2 {
 }
 
 .project-featured h3 { font-size: clamp(2.5rem, 5vw, 3.7rem); }
-.project-featured .eyebrow { color: #a9dab9; }
 .project-featured .project-description { color: #e0ebe2; }
 
 .tech-list {
