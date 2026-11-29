@@ -32,15 +32,9 @@ export const projects = [
     description: 'Helped build the platform’s responsive interface and retrieval-augmented AI assistant, and worked on cloud infrastructure for machine learning workloads.',
     technologies: ['React', 'Flask', 'AWS', 'Kubernetes'],
   },
-  {
-    name: 'PatelTree',
-    context: 'Personal project',
-    description: 'A genealogy web app for the Patidar community to explore family trees and preserve family history.',
-    technologies: ['Next.js', 'TypeScript', 'Supabase'],
-  },
 ] satisfies readonly Project[];
 
-export const skills = ['React Native', 'Expo', 'TypeScript'] as const;
+export const skills = ['TypeScript', 'Next.js', 'React Native', 'Expo', 'Supabase'] as const;
 
 export const experience = [
   {
