@@ -32,7 +32,24 @@ export const projects = [
   },
 ] satisfies readonly Project[];
 
-export const skills = ['TypeScript', 'Next.js', 'React Native', 'Expo', 'Supabase'] as const;
+export const skillGroups = [
+  {
+    title: 'Frontend & mobile',
+    skills: ['TypeScript', 'React', 'Next.js', 'Astro', 'React Native', 'Expo', 'Tailwind CSS', 'Responsive & accessible design'],
+  },
+  {
+    title: 'Backend & data',
+    skills: ['Python', 'Flask', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Redis', 'WebSockets'],
+  },
+  {
+    title: 'Cloud & delivery',
+    skills: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Helm', 'GitHub Actions', 'GitLab CI/CD'],
+  },
+  {
+    title: 'AI & machine learning',
+    skills: ['LLM application development', 'Retrieval-augmented generation (RAG)', 'Vector search', 'Multi-agent workflows', 'MLOps'],
+  },
+];
 
 export const experience = [
   {

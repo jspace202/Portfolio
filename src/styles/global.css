@@ -249,6 +249,25 @@ h2 {
 
 .skills-section, .experience-section, .contact { border-top: 1px solid var(--line); }
 
+.skills-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem 1.5rem;
+}
+
+.skill-group {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.skill-group h3 {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.skill-group .tech-list { margin-top: 0.75rem; }
+
 .experience-list {
   margin: 0;
   padding: 0;
@@ -299,6 +318,7 @@ h2 {
 }
 
 @media (min-width: 48rem) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-card:only-child { grid-column: 1 / -1; }
   .contact {
