@@ -1,0 +1,101 @@
+---
+import { experience, profile, projects } from '../content/portfolio';
+import '../styles/global.css';
+
+const title = `${profile.name} · ${profile.role}`;
+const description = `${profile.name} is a software engineer working across full-stack applications, cloud infrastructure, and AI.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f9f5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="/" aria-label="Jaden Patel home">JP<span aria-hidden="true">.</span></a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell" id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="home-title">
+        <p class="eyebrow hero-role">{profile.role}</p>
+        <h1 id="home-title">{profile.name}</h1>
+        <p class="hero-intro">{profile.introduction}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">View selected work</a>
+          <a class="button button-secondary" href={profile.links.linkedin}>Connect on LinkedIn</a>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
+        <div class="project-grid">
+          {projects.map((project, index) => (
+            <article class:list={['project-card', { 'project-featured': index === 0 }]}>
+              <div class="project-copy">
+                <p class="eyebrow">{project.context}</p>
+                <h3>{project.name}</h3>
+                <p class="project-description">{project.description}</p>
+                <ul class="tech-list" aria-label="Technologies">
+                  {project.technologies.map((technology) => <li>{technology}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ul class="experience-list">
+          {experience.map((position) => (
+            <li>
+              <div class="position">
+                <h3>{position.role}</h3>
+                <p>{position.organization}</p>
+              </div>
+              <p class="period">{position.period}</p>
+            </li>
+          ))}
+          <li>
+            <div class="position">
+              <h3>{profile.education.degree}</h3>
+              <p>{profile.education.organization}</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Get in touch</h2>
+        <div class="contact-links">
+          <a class="button button-primary" href={profile.links.linkedin}>LinkedIn</a>
+          <a class="button button-secondary" href={profile.links.github}>GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">{profile.name}</div>
+    </footer>
+  </body>
+</html>
