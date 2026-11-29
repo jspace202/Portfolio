@@ -1,3 +1,5 @@
+/.astro
 /.env*
-/.vscode/
+/.vscode
+/dist
 /Resume Truth Data.md
