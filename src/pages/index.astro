@@ -42,7 +42,10 @@ const description = `${profile.name} is a software engineer working across full-
         <p class="hero-intro">{profile.introduction}</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">View selected work</a>
-          <a class="button button-secondary" href={profile.links.linkedin}>Connect on LinkedIn</a>
+          <a class="button button-secondary profile-button" href={profile.links.linkedin}>
+            <img src="/linkedin-mark.png" alt="" width="24" height="24" />
+            Connect on LinkedIn
+          </a>
         </div>
       </section>
 
@@ -95,8 +98,14 @@ const description = `${profile.name} is a software engineer working across full-
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Get in touch</h2>
         <div class="contact-links">
-          <a class="button button-primary" href={profile.links.linkedin}>LinkedIn</a>
-          <a class="button button-secondary" href={profile.links.github}>GitHub</a>
+          <a class="button button-secondary profile-button" href={profile.links.linkedin}>
+            <img src="/linkedin-mark.png" alt="" width="24" height="24" />
+            LinkedIn
+          </a>
+          <a class="button button-secondary profile-button" href={profile.links.github}>
+            <img src="/github-mark.png" alt="" width="24" height="24" />
+            GitHub
+          </a>
         </div>
       </section>
     </main>
