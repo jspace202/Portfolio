@@ -30,7 +30,7 @@ const description = `${profile.name} is a software engineer working across full-
         <nav aria-label="Main">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
+          <a href="#education">Education</a>
         </nav>
       </div>
     </header>
@@ -40,13 +40,6 @@ const description = `${profile.name} is a software engineer working across full-
         <h1 id="home-title">{profile.name}</h1>
         <p class="hero-role">{profile.role}</p>
         <p class="hero-intro">{profile.introduction}</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">View selected work</a>
-          <a class="button button-secondary profile-button" href={profile.links.linkedin}>
-            <img src="/linkedin-mark.png" alt="" width="24" height="24" />
-            Connect on LinkedIn
-          </a>
-        </div>
       </section>
 
       <section class="section" id="work" aria-labelledby="work-title">
@@ -85,6 +78,7 @@ const description = `${profile.name} is a software engineer working across full-
         <ul class="experience-list">
           {experience.map((position) => (
             <li>
+              <img class="company-logo" src={position.logo} alt={`${position.organization} logo`} />
               <div class="position">
                 <h3>{position.role}</h3>
                 <p>{position.organization}</p>
@@ -92,32 +86,33 @@ const description = `${profile.name} is a software engineer working across full-
               <p class="period">{position.period}</p>
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section class="section experience-section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <ul class="experience-list">
           <li>
+            <img class="company-logo" src="/oklahoma-state.svg" alt="Oklahoma State University logo" />
             <div class="position">
               <h3>{profile.education.degree}</h3>
               <p>{profile.education.organization}</p>
             </div>
+            <p class="period">{profile.education.period}</p>
           </li>
         </ul>
       </section>
 
-      <section class="section contact" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Get in touch</h2>
-        <div class="contact-links">
-          <a class="button button-secondary profile-button" href={profile.links.linkedin}>
-            <img src="/linkedin-mark.png" alt="" width="24" height="24" />
-            LinkedIn
-          </a>
-          <a class="button button-secondary profile-button" href={profile.links.github}>
-            <img src="/github-mark.png" alt="" width="24" height="24" />
-            GitHub
-          </a>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
-      <div class="shell footer-inner">{profile.name}</div>
+      <div class="shell footer-inner">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <div class="footer-links" aria-label="Social links">
+          <a href={profile.links.linkedin} aria-label="LinkedIn"><img src="/linkedin-mark.png" alt="" width="24" height="24" /></a>
+          <a href={profile.links.github} aria-label="GitHub"><img src="/github-mark.png" alt="" width="24" height="24" /></a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

@@ -6,6 +6,7 @@ interface Project {
 
 interface Experience {
   organization: string;
+  logo: string;
   role: string;
   period: string;
 }
@@ -17,6 +18,7 @@ export const profile = {
   education: {
     organization: 'Oklahoma State University',
     degree: 'Bachelor’s in Computer Engineering',
+    period: 'August 2020 – December 2023',
   },
   links: {
     linkedin: 'https://www.linkedin.com/in/jaden-patel/',
@@ -54,16 +56,19 @@ export const skillGroups = [
 export const experience = [
   {
     organization: 'L3Harris',
+    logo: '/l3harris.svg',
     role: 'Software Engineer',
     period: 'Jan 2025 – Present',
   },
   {
     organization: 'Interstate Batteries',
+    logo: '/interstate-batteries.svg',
     role: 'Cybersecurity Intern',
     period: 'Jun 2023 – Aug 2023',
   },
   {
     organization: 'Consumer Affairs',
+    logo: '/consumer-affairs.svg',
     role: 'Software Engineer Intern',
     period: 'Jun 2022 – Aug 2022',
   },
