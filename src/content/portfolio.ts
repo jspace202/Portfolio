@@ -36,20 +36,24 @@ export const projects = [
 
 export const skillGroups = [
   {
-    title: 'Frontend & mobile',
-    skills: ['TypeScript', 'React', 'Next.js', 'Astro', 'React Native', 'Expo', 'Tailwind CSS', 'Responsive & accessible design'],
+    title: 'Languages',
+    skills: ['TypeScript', 'JavaScript', 'Python', 'C/C++', 'C#', 'SQL', 'HTML/CSS', 'HCL'],
   },
   {
-    title: 'Backend & data',
-    skills: ['Python', 'Flask', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Redis', 'WebSockets'],
+    title: 'Frontend',
+    skills: ['React', 'Next.js', 'Astro', 'React Native', 'Expo', 'Redux', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'MUI'],
   },
   {
-    title: 'Cloud & delivery',
-    skills: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Helm', 'GitHub Actions', 'GitLab CI/CD'],
+    title: 'Backend',
+    skills: ['Flask', 'Node.js', 'Express.js', 'PostgreSQL', 'Redis', 'Celery', 'Supabase', 'BullMQ'],
   },
   {
-    title: 'AI & machine learning',
-    skills: ['LLM application development', 'Retrieval-augmented generation (RAG)', 'Vector search', 'Multi-agent workflows', 'MLOps'],
+    title: 'Cloud & DevOps',
+    skills: ['AWS', 'Terraform', 'Helm', 'Docker', 'Kubernetes', 'Gitlab CI/CD', 'Github Actions'],
+  },
+  {
+    title: 'Design & Developer Tools',
+    skills: ['Codex Desktop', 'Codex CLI', 'VSCode', 'Figma', 'Jira', 'Git', 'Github', 'Gitlab'],
   },
 ];
 
