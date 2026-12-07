@@ -8,6 +8,7 @@ export const skillIcons: Partial<Record<string, readonly string[]>> = {
   "C#": ["csharp"],
   "SQL": ["sql"],
   "HTML/CSS": ["html","css"],
+  "HCL": ["hcl"],
   "React": ["react"],
   "Next.js": ["nextjs"],
   "Astro": ["astro"],
