@@ -263,11 +263,6 @@ h2 {
   gap: 1.35rem 1.5rem;
 }
 
-.skill-group {
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-
 .skill-group h3 {
   font-size: 1.2rem;
   letter-spacing: -0.02em;
@@ -275,6 +270,19 @@ h2 {
 }
 
 .skill-group .tech-list { margin-top: 0.75rem; }
+
+.tech-list .skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.skill-icon {
+  display: block;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
 
 .experience-list {
   margin: 0;
