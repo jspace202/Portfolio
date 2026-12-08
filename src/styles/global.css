@@ -9,7 +9,7 @@
   --line: #d9e2d9;
   --gutter: clamp(1rem, 5vw, 2.5rem);
   --header-height: 4.25rem;
-  scroll-padding-top: var(--header-height);
+  scroll-padding-top: calc(var(--header-height) + 1px);
 }
 
 * { box-sizing: border-box; }
@@ -54,6 +54,7 @@ section[id] { scroll-margin-top: 1.5rem; }
   top: 0;
   z-index: 2;
   background: #f8f9f5;
+  border-bottom: 1px solid #becbc0;
 }
 
 .header-inner {
@@ -261,6 +262,8 @@ h2 {
 
 .position p, .period { color: var(--muted); }
 .period { font-size: 0.9375rem; }
+
+.site-footer { background: #f0f2ed; }
 
 .footer-inner {
   display: flex;
