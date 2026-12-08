@@ -18,6 +18,7 @@ export const profile = {
   education: {
     organization: 'Oklahoma State University',
     degree: 'Bachelor’s in Computer Engineering',
+    gpa: '3.9',
     period: 'August 2020 – December 2023',
   },
   links: {
