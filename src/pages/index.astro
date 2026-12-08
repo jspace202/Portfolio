@@ -1,5 +1,5 @@
 ---
-import { experience, profile, projects, skillGroups } from '../content/portfolio';
+import { experience, profile, skillGroups } from '../content/portfolio';
 import { skillIcons } from '../content/skill-icons';
 import '../styles/global.css';
 
@@ -29,7 +29,7 @@ const description = `${profile.name} is a software engineer working across full-
       <div class="shell header-inner">
         <a class="wordmark" href="/" aria-label="Jaden Patel home">JP<span aria-hidden="true">.</span></a>
         <nav aria-label="Main">
-          <a href="#work">Work</a>
+          <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#education">Education</a>
         </nav>
@@ -41,23 +41,6 @@ const description = `${profile.name} is a software engineer working across full-
         <h1 id="home-title">{profile.name}</h1>
         <p class="hero-role">{profile.role}</p>
         <p class="hero-intro">{profile.introduction}</p>
-      </section>
-
-      <section class="section" id="work" aria-labelledby="work-title">
-        <h2 id="work-title">Selected work</h2>
-        <div class="project-grid">
-          {projects.map((project, index) => (
-            <article class:list={['project-card', { 'project-featured': index === 0 }]}>
-              <div class="project-copy">
-                <h3>{project.name}</h3>
-                <p class="project-description">{project.description}</p>
-                <ul class="tech-list" aria-label="Technologies">
-                  {project.technologies.map((technology) => <li>{technology}</li>)}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
       </section>
 
       <section class="section skills-section" id="skills" aria-labelledby="skills-title">
