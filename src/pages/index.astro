@@ -41,9 +41,12 @@ const [discipline, profession] = profile.role.split(' ');
 
     <main class="shell grid-paper" id="main" tabindex="-1">
       <section class="hero" aria-labelledby="home-title">
-        <h1 id="home-title">{profile.name}</h1>
-        <p class="hero-role"><span>{discipline}</span>{' '}<span>{profession}</span></p>
-        <img class="hero-art" src="/hero-graphite.webp" alt="" width="960" height="960" fetchpriority="high" />
+        <h1 id="home-title" data-text={profile.name}>{profile.name}</h1>
+        <p class="hero-role"><span data-text={discipline}>{discipline}</span>{' '}<span data-text={profession}>{profession}</span></p>
+        <div class="sculpture" aria-hidden="true">
+          <img class="hero-art" src="/hero-graphite.webp" alt="" width="960" height="960" fetchpriority="high" />
+          <canvas hidden></canvas>
+        </div>
         <p class="hero-motto">Make the complex clear.</p>
         <a class="text-link hero-link" href="#work">View my work <span aria-hidden="true">↓</span></a>
       </section>
@@ -137,6 +140,8 @@ const [discipline, profession] = profile.role.split(' ');
     </footer>
 
     <script>
+      import '../scripts/sculpture';
+
       if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           for (const entry of entries) {
