@@ -36,6 +36,7 @@ if (hero && canvas && context) {
     if (time >= glitchEnd) return;
 
     const recoil = time > glitchEnd - 0.08 ? -0.4 : 1;
+    const accentBand = bands.at(-1);
     context.resetTransform();
     for (const band of bands) {
       const top = Math.round(band.top * size);
@@ -46,9 +47,8 @@ if (hero && canvas && context) {
       context.clip();
       context.globalCompositeOperation = 'copy';
       context.drawImage(canvas, Math.round(band.shift * size * recoil), 0);
-      if (band === bands[0]) {
+      if (band === accentBand) {
         context.globalCompositeOperation = 'source-atop';
-        context.globalAlpha = 0.28;
         context.fillStyle = accent;
         context.fillRect(0, top, size, height);
       }
