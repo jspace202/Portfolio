@@ -339,6 +339,12 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
   column-gap: clamp(0.75rem, 3vw, 2.25rem);
 }
 
+.contact-links img {
+  flex: none;
+  object-fit: contain;
+  filter: grayscale(1);
+}
+
 .footer-end {
   display: flex;
   justify-content: space-between;
