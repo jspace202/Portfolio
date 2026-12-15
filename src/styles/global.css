@@ -16,6 +16,11 @@
 
 * { box-sizing: border-box; }
 
+::selection {
+  background: #ff2400;
+  color: #111;
+}
+
 body {
   margin: 0;
   font-size: 1rem;
