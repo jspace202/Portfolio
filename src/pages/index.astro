@@ -57,7 +57,7 @@ const [discipline, profession] = profile.role.split(' ');
           <article class="work-row" data-reveal>
             <h3>{project.name}</h3>
             <div class="work-details">
-              <p>{project.description}</p>
+              {project.description.map((paragraph) => <p>{paragraph}</p>)}
               <ul class="tech-list" aria-label="Technologies">
                 {project.technologies.map((technology) => (
                   <li>

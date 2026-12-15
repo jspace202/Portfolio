@@ -1,6 +1,6 @@
 interface Project {
   name: string;
-  description: string;
+  description: readonly string[];
   technologies: readonly string[];
 }
 
@@ -29,8 +29,13 @@ export const profile = {
 export const projects = [
   {
     name: 'Actonyx AI',
-    description: 'At L3Harris, I helped build the platform’s responsive interface and retrieval-augmented AI assistant, and worked on cloud infrastructure for machine learning workloads.',
+    description: ['At L3Harris, I led product design and AWS infrastructure deployment for Actonyx AI. I established a consistent design system across desktop and mobile and built cloud infrastructure to deploy the platform and scale machine learning workloads.'],
     technologies: ['React', 'Flask', 'AWS', 'Kubernetes'],
+  },
+  {
+    name: 'AskOnyx',
+    description: ['At L3Harris, I built a RAG chatbot that combines PostgreSQL full-text search with pgvector cosine similarity. Reciprocal rank fusion and page-aware reranking select evidence from automatically indexed Markdown documentation, and the chat interface streams responses with source citations.'],
+    technologies: ['PostgreSQL', 'pgvector', 'Decisions API', 'Markdown'],
   },
 ] satisfies readonly Project[];
 
