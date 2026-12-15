@@ -7,6 +7,7 @@
   --muted: #50504c;
   --line: #ccccc6;
   --grid-line: #e6e6e0;
+  --glitch-red: #ff2400;
   --gutter: clamp(1rem, 5vw, 5.5rem);
   --inset: clamp(0.75rem, 2vw, 1.75rem);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -445,13 +446,13 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  .hero [data-text] {
+  [data-text] {
     position: relative;
     display: inline-block;
   }
 
-  .hero [data-text].glitch::before,
-  .hero [data-text].glitch::after {
+  [data-text].glitch::before,
+  [data-text].glitch::after {
     content: attr(data-text) / '';
     position: absolute;
     inset: 0;
@@ -459,12 +460,18 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
     background: var(--paper);
     pointer-events: none;
     clip-path: inset(44% 0 50%);
-    translate: var(--shift);
+    animation: glitch-shift var(--glitch-duration) steps(1, jump-end);
   }
 
-  .hero [data-text].glitch::after {
+  [data-text].glitch::after {
+    color: var(--glitch-red);
     clip-path: inset(53% 0 44%);
-    translate: calc(var(--shift) * -0.7);
+    --glitch-shift: calc(var(--shift) * -0.7);
+  }
+
+  @keyframes glitch-shift {
+    0% { translate: var(--glitch-shift, var(--shift)); }
+    65%, 100% { translate: calc(var(--glitch-shift, var(--shift)) * -0.4); }
   }
 
   .hero h1, .hero-role span, .hero-ai, .hero-link {
@@ -475,7 +482,19 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
   .hero-role span:last-child { animation-delay: 125ms; }
   .hero-ai, .hero-link { animation-delay: 180ms; }
   .sculpture { animation: develop 1000ms var(--ease-out) both; }
-  [data-reveal].revealed { animation: enter 560ms var(--ease-out) both; }
+  footer [data-reveal].revealed { animation: enter 560ms var(--ease-out) both; }
+
+  main [data-reveal].revealed {
+    transform-origin: center top;
+    animation: unfold 650ms var(--ease-out);
+  }
+
+  main .unfold-pending { opacity: 0; }
+
+  @keyframes unfold {
+    from { opacity: 0; transform: perspective(900px) rotateX(-18deg); clip-path: inset(0 0 95%); }
+    to { opacity: 1; transform: none; clip-path: inset(0); }
+  }
 
   .text-link span { transition: transform 220ms var(--ease-out); }
   .text-link:hover span, .text-link:focus-visible span { transform: translateX(0.2em); }

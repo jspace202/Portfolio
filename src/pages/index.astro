@@ -52,7 +52,7 @@ const [discipline, profession] = profile.role.split(' ');
       </section>
 
       <section class="section work-section" id="work" aria-labelledby="work-title">
-        <h2 class="section-title" id="work-title" data-reveal>Selected work</h2>
+        <h2 class="section-title" id="work-title" data-reveal><span data-text="Selected work">Selected work</span></h2>
         {projects.map((project) => (
           <article class="work-row" data-reveal>
             <h3>{project.name}</h3>
@@ -72,7 +72,7 @@ const [discipline, profession] = profile.role.split(' ');
       </section>
 
       <section class="section skills-section" id="skills" aria-labelledby="skills-title">
-        <h2 class="section-title" id="skills-title" data-reveal>Skills</h2>
+        <h2 class="section-title" id="skills-title" data-reveal><span data-text="Skills">Skills</span></h2>
         <div class="skills-grid">
           {skillGroups.map((group) => (
             <div class="skill-group" data-reveal>
@@ -95,7 +95,7 @@ const [discipline, profession] = profile.role.split(' ');
       </section>
 
       <section class="section" id="experience" aria-labelledby="experience-title">
-        <h2 class="section-title" id="experience-title" data-reveal>Experience</h2>
+        <h2 class="section-title" id="experience-title" data-reveal><span data-text="Experience">Experience</span></h2>
         <ul class="experience-list">
           {experience.map((position) => (
             <li data-reveal>
@@ -111,7 +111,7 @@ const [discipline, profession] = profile.role.split(' ');
       </section>
 
       <section class="section" id="education" aria-labelledby="education-title">
-        <h2 class="section-title" id="education-title" data-reveal>Education</h2>
+        <h2 class="section-title" id="education-title" data-reveal><span data-text="Education">Education</span></h2>
         <ul class="experience-list">
           <li data-reveal>
             <div class="organization">
@@ -130,7 +130,7 @@ const [discipline, profession] = profile.role.split(' ');
 
     <footer class="shell grid-paper contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-row" data-reveal>
-        <h2 id="contact-title">Let’s connect.</h2>
+        <h2 id="contact-title"><span data-text="Let’s connect.">Let’s connect.</span></h2>
         <ul class="contact-links" aria-label="Social links">
           <li><a class="text-link" href={profile.links.linkedin}><img src="/linkedin-mark.png" alt="" width="16" height="16" loading="lazy" />LinkedIn <span aria-hidden="true">↗</span></a></li>
           <li><a class="text-link" href={profile.links.github}><img src="/github-mark.png" alt="" width="16" height="16" loading="lazy" />GitHub <span aria-hidden="true">↗</span></a></li>
@@ -141,17 +141,23 @@ const [discipline, profession] = profile.role.split(' ');
 
     <script>
       import '../scripts/sculpture';
+      import '../scripts/text-glitch';
 
       if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
+            entry.target.classList.remove('unfold-pending');
             entry.target.classList.add('revealed');
             observer.unobserve(entry.target);
           }
-        }, { threshold: 0.15 });
+        });
 
-        document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+        document.querySelectorAll('main [data-reveal]').forEach((element) => {
+          element.classList.add('unfold-pending');
+          observer.observe(element);
+        });
+        document.querySelectorAll('footer [data-reveal]').forEach((element) => observer.observe(element));
       }
     </script>
   </body>

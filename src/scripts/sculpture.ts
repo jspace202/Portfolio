@@ -4,6 +4,7 @@ const context = canvas?.getContext('2d');
 
 if (hero && canvas && context) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const accent = getComputedStyle(canvas).getPropertyValue('--glitch-red').trim();
   const turn = Math.PI * 2;
   const layers = Array.from({ length: 280 }, (_, index) => {
     const angle = index * turn / 280;
@@ -19,12 +20,6 @@ if (hero && canvas && context) {
   let size = 0;
   let nextGlitch = 1.5 + Math.random() * 2;
   let glitchEnd = 0;
-  const textGlitches = Array.from(hero.querySelectorAll<HTMLElement>('[data-text]'), element => ({
-    element,
-    next: 1.5 + Math.random() * 6,
-    end: 0,
-    shift: 0,
-  }));
   let bands: { top: number; height: number; shift: number }[] = [];
 
   const glitch = () => {
@@ -51,6 +46,12 @@ if (hero && canvas && context) {
       context.clip();
       context.globalCompositeOperation = 'copy';
       context.drawImage(canvas, Math.round(band.shift * size * recoil), 0);
+      if (band === bands[0]) {
+        context.globalCompositeOperation = 'source-atop';
+        context.globalAlpha = 0.28;
+        context.fillStyle = accent;
+        context.fillRect(0, top, size, height);
+      }
       context.restore();
     }
   };
@@ -125,28 +126,11 @@ if (hero && canvas && context) {
       context.stroke();
     }
     glitch();
-    for (const text of textGlitches) {
-      if (time >= text.next) {
-        text.end = time + 0.14 + Math.random() * 0.12;
-        text.next = text.end + 3 + Math.random() * 5;
-        text.shift = (Math.random() < 0.5 ? -1 : 1) * (0.055 + Math.random() * 0.065);
-      }
-      if (!text.shift) continue;
-      if (time >= text.end) {
-        text.element.classList.remove('glitch');
-        text.shift = 0;
-        continue;
-      }
-      const recoil = time > text.end - 0.08 ? -0.4 : 1;
-      text.element.style.setProperty('--shift', `${text.shift * recoil}em`);
-      text.element.classList.add('glitch');
-    }
     canvas.hidden = false;
   };
 
   const update = () => {
     cancelAnimationFrame(frame);
-    for (const { element } of textGlitches) element.classList.remove('glitch');
     if (!motion.matches) canvas.hidden = true;
     if (visible && motion.matches && !document.hidden) {
       previous = 0;
