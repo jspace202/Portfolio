@@ -127,7 +127,7 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
   pointer-events: none;
 }
 
-.hero h1, .hero-role {
+.hero h1, .hero-role, .hero-ai {
   z-index: 1;
   font-size: var(--display);
   font-weight: 600;
@@ -180,24 +180,22 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
 
 .sculpture:has(canvas:not([hidden])) img { visibility: hidden; }
 
-.hero-motto, .hero-link {
-  z-index: 1;
+.hero-ai {
+  grid-area: 4 / 1 / 5 / 5;
   align-self: end;
+  justify-self: start;
+  margin: 0 var(--inset) var(--inset);
+}
+
+.hero-link {
+  z-index: 1;
+  grid-area: 4 / 9 / 5 / -1;
+  align-self: end;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   margin: 0 var(--inset) var(--inset);
-}
-
-.hero-motto {
-  grid-area: 4 / 1 / 5 / 5;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.hero-link {
-  grid-area: 4 / 9 / 5 / -1;
-  justify-self: end;
 }
 
 .section {
@@ -388,7 +386,7 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
     translate: none;
   }
 
-  .hero-motto { grid-area: 4 / 1 / 5 / 2; }
+  .hero-ai { grid-area: 4 / 1 / 5 / 2; }
   .hero-link { grid-area: 4 / 2 / 5 / -1; }
 
   .experience-list li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.85fr); }
@@ -463,13 +461,13 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
     translate: calc(var(--shift) * -0.7);
   }
 
-  .hero h1, .hero-role span, .hero-motto, .hero-link {
+  .hero h1, .hero-role span, .hero-ai, .hero-link {
     animation: enter 680ms var(--ease-out) both;
   }
 
   .hero-role span:first-child { animation-delay: 65ms; }
   .hero-role span:last-child { animation-delay: 125ms; }
-  .hero-motto, .hero-link { animation-delay: 180ms; }
+  .hero-ai, .hero-link { animation-delay: 180ms; }
   .sculpture { animation: develop 1000ms var(--ease-out) both; }
   [data-reveal].revealed { animation: enter 560ms var(--ease-out) both; }
 
