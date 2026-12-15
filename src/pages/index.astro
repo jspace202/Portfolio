@@ -1,10 +1,11 @@
 ---
-import { experience, profile, skillGroups } from '../content/portfolio';
+import { experience, profile, projects, skillGroups } from '../content/portfolio';
 import { skillIcons } from '../content/skill-icons';
 import '../styles/global.css';
 
 const title = `${profile.name} · ${profile.role}`;
 const description = `${profile.name} is a software engineer working across full-stack applications, cloud infrastructure, and AI.`;
+const [discipline, profession] = profile.role.split(' ');
 ---
 
 <!doctype html>
@@ -14,7 +15,7 @@ const description = `${profile.name} is a software engineer working across full-
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f8f9f5" />
+    <meta name="theme-color" content="#fafaf8" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -27,40 +28,60 @@ const description = `${profile.name} is a software engineer working across full-
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="wordmark" href="/" aria-label="Jaden Patel home">JP<span aria-hidden="true">.</span></a>
+        <a class="wordmark" href="/" aria-label={`${profile.name} home`}>JP<span aria-hidden="true">.</span></a>
         <nav aria-label="Main">
+          <a href="#work">Work</a>
           <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#education">Education</a>
         </nav>
+        <a class="text-link header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 
-    <main class="shell" id="main" tabindex="-1">
+    <main class="shell grid-paper" id="main" tabindex="-1">
       <section class="hero" aria-labelledby="home-title">
         <h1 id="home-title">{profile.name}</h1>
-        <p class="hero-role">{profile.role}</p>
-        <p class="hero-intro">{profile.introduction}</p>
+        <p class="hero-role"><span>{discipline}</span>{' '}<span>{profession}</span></p>
+        <img class="hero-art" src="/hero-graphite.webp" alt="" width="960" height="960" fetchpriority="high" />
+        <p class="hero-motto">Make the complex clear.</p>
+        <a class="text-link hero-link" href="#work">View my work <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="section work-section" id="work" aria-labelledby="work-title">
+        <h2 class="section-title" id="work-title" data-reveal>Selected work</h2>
+        {projects.map((project) => (
+          <article class="work-row" data-reveal>
+            <h3>{project.name}</h3>
+            <div class="work-details">
+              <p>{project.description}</p>
+              <ul class="tech-list" aria-label="Technologies">
+                {project.technologies.map((technology) => (
+                  <li>
+                    {skillIcons[technology]?.map((icon) => <img src={`/skills/${icon}.svg`} alt="" width="16" height="16" loading="lazy" />)}
+                    <span>{technology}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
       </section>
 
       <section class="section skills-section" id="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">Skills</h2>
+        <h2 class="section-title" id="skills-title" data-reveal>Skills</h2>
         <div class="skills-grid">
           {skillGroups.map((group) => (
-            <div class="skill-group">
+            <div class="skill-group" data-reveal>
               <h3>{group.title}</h3>
               <ul class="tech-list" aria-label={group.title}>
                 {group.skills.map((skill) => {
                   const [leadingIcon, ...trailingIcons] = skillIcons[skill] ?? [];
                   return (
-                    <li class="skill-chip">
-                      {leadingIcon && (
-                        <img class="skill-icon" src={`/skills/${leadingIcon}.svg`} alt="" width="20" height="20" />
-                      )}
+                    <li>
+                      {leadingIcon && <img src={`/skills/${leadingIcon}.svg`} alt="" width="16" height="16" loading="lazy" />}
                       <span>{skill}</span>
-                      {trailingIcons.map((icon) => (
-                        <img class="skill-icon" src={`/skills/${icon}.svg`} alt="" width="20" height="20" />
-                      ))}
+                      {trailingIcons.map((icon) => <img src={`/skills/${icon}.svg`} alt="" width="16" height="16" loading="lazy" />)}
                     </li>
                   );
                 })}
@@ -70,47 +91,63 @@ const description = `${profile.name} is a software engineer working across full-
         </div>
       </section>
 
-      <section class="section experience-section" id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <h2 class="section-title" id="experience-title" data-reveal>Experience</h2>
         <ul class="experience-list">
           {experience.map((position) => (
-            <li>
-              <img class="company-logo" src={position.logo} alt={`${position.organization} logo`} />
-              <div class="position">
-                <h3>{position.role}</h3>
-                <p>{position.organization}</p>
+            <li data-reveal>
+              <div class="organization">
+                <img class="company-logo" src={position.logo} alt="" width="64" height="40" loading="lazy" />
+                <span>{position.organization}</span>
               </div>
+              <h3>{position.role}</h3>
               <p class="period">{position.period}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section class="section experience-section" id="education" aria-labelledby="education-title">
-        <h2 id="education-title">Education</h2>
+      <section class="section" id="education" aria-labelledby="education-title">
+        <h2 class="section-title" id="education-title" data-reveal>Education</h2>
         <ul class="experience-list">
-          <li>
-            <img class="company-logo" src="/oklahoma-state.svg" alt="Oklahoma State University logo" />
-            <div class="position">
+          <li data-reveal>
+            <div class="organization">
+              <img class="company-logo school-logo" src="/oklahoma-state.svg" alt="" width="64" height="40" loading="lazy" />
+              <span>{profile.education.organization}</span>
+            </div>
+            <div>
               <h3>{profile.education.degree}</h3>
-              <p>{profile.education.organization}</p>
-              <p>GPA: {profile.education.gpa}</p>
+              <p class="education-detail">GPA: {profile.education.gpa}</p>
             </div>
             <p class="period">{profile.education.period}</p>
           </li>
         </ul>
       </section>
-
     </main>
 
-    <footer class="site-footer">
-      <div class="shell footer-inner">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
-        <div class="footer-links" aria-label="Social links">
-          <a href={profile.links.linkedin} aria-label="LinkedIn"><img src="/linkedin-mark.png" alt="" width="24" height="24" /></a>
-          <a href={profile.links.github} aria-label="GitHub"><img src="/github-mark.png" alt="" width="24" height="24" /></a>
-        </div>
+    <footer class="shell grid-paper contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-row" data-reveal>
+        <h2 id="contact-title">Let’s connect.</h2>
+        <ul class="contact-links" aria-label="Social links">
+          <li><a class="text-link" href={profile.links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a class="text-link" href={profile.links.github}>GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
+      <div class="footer-end"><span>© {new Date().getFullYear()} {profile.name}</span><a class="text-link" href="#main">Back to top <span aria-hidden="true">↑</span></a></div>
     </footer>
+
+    <script>
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+      }
+    </script>
   </body>
 </html>

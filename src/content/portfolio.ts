@@ -14,7 +14,6 @@ interface Experience {
 export const profile = {
   name: 'Jaden Patel',
   role: 'Software Engineer',
-  introduction: 'I build full-stack applications, with a focus on cloud infrastructure and AI features powered by language models.',
   education: {
     organization: 'Oklahoma State University',
     degree: 'Bachelor’s in Computer Engineering',
