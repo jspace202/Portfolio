@@ -77,19 +77,18 @@ a:focus-visible {
   gap: 0.75rem;
 }
 
-.wordmark {
+.site-logo {
   justify-self: start;
   display: inline-flex;
   align-items: center;
+  min-width: 2.75rem;
   min-height: 2.75rem;
-  text-decoration: none;
-  font-size: 1.65rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.09em;
 }
 
-.wordmark span { color: var(--muted); }
+.site-logo img {
+  width: clamp(2.375rem, 5vw, 3rem);
+  height: auto;
+}
 
 nav {
   display: flex;
