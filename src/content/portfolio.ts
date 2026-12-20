@@ -23,6 +23,7 @@ export const profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/jaden-patel/',
     github: 'https://github.com/jspace202',
+    substack: 'https://substack.com/@jadenpatel',
   },
 };
 
